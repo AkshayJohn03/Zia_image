@@ -1,0 +1,18 @@
+# Environments
+.venv/
+__pycache__/
+
+# Datasets and generated files
+archive/
+archive (1)/
+archive (2)/
+archive_latents/
+openimage_source_images/
+sample/
+
+# Large files
+*.tar.gz
+*.zip
+
+# PyTorch latents / checkpoints
+*.pt
