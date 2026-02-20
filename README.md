@@ -25,3 +25,14 @@
 ## Strategic Summary for Zia-image
 1. **Stage 1 (Structure):** Process `train_0.tar.gz` using the Antigravity `streamer.py` to teach the model global human anatomy, fashion poses, and physics.
 2. **Stage 2 (Texture & Lighting):** Process `archive (1)` and `archive` to fine-tune the model's ability to render photorealistic skin, lighting, and facial symmetry.
+
+## Inference Pipeline & Architecture
+To achieve extreme memory efficiency, Zia-image drops standard diffusion mechanisms for a strictly deterministic recursive forward pass:
+1. **Text Encoding:** CPU-based DistilCLIP extracts a `[1, 512]` semantic vector from the prompt to completely offload VRAM pressure.
+2. **The Recursion:** The 8M parameter `SpartanRecursivePainter` injects the text and iteration state (1 to 15), repetitively modifying a $4 \times 16 \times 16$ latent canvas exactly 15 times to build structure, shading, and texture sequentially.
+3. **Image Decoding:** TAESD (Tiny AutoEncoder) expands the final $16 \times 16$ 4-channel latent back into a $128 \times 128$ RGB image instantly with near-zero memory footprint.
+
+## Training Loss: Pure Latent MSE
+The model completely skips image decoding (`decoder`) and text encoders (`CLIP`) during backpropagation.
+* **The Squeeze Strategy:** Training pairs are stored purely as `.pt` bundles on disk (`target_image_latent`, `target_text_embedding`).
+* **The Loss Metric:** `MSE(Predicted_Latent, Target_Latent)`. Training computes Mean Squared Error purely in the $16 \times 16$ latent space domain, unlocking extreme throughput and completely eliminating OOM VRAM spikes.
