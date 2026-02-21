@@ -1,0 +1,4 @@
+Starting stage2_squeezer.py processing up to 2000 images.
+Successfully squeezed 2000 aesthetic latents.
+Starting Trainer. Stage 2: True, Start Step: 2500, LR: 1e-05
+Completed 1000 steps. Final loss: 0.0164
