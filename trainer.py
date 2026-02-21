@@ -29,7 +29,7 @@ class RAMLatentDataset(Dataset):
 def get_latest_checkpoint(checkpoint_dir):
     checkpoints = glob.glob(os.path.join(checkpoint_dir, "lazarus_step_*.pt"))
     if not checkpoints:
-        return None
+        return None, 0
     # Extract step numbers to find the latest
     steps = [int(Path(cp).stem.split('_')[-1]) for cp in checkpoints]
     latest_step = max(steps)
@@ -67,7 +67,7 @@ def train():
     
     global_step = start_step
     save_every = 500
-    epochs = 100
+    epochs = 2
     
     for epoch in range(epochs):
         print(f"\nEpoch {epoch+1}/{epochs}")
